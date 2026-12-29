@@ -120,7 +120,7 @@ variable "engine_configs" {
 }
 
 variable "secret_key_prefix" {
-  description = "Key prefix of secret. Ex. {secret_key_prefix: FIRST_} would give keys FIRST_REDIS_HOST, FIRST_REDIS_PASSWORD. Default is instance name"
+  description = "Optional prefix for the secret names. Defaults to an empty string, which gives VALKEY_HOST, VALKEY_PORT and VALKEY_CA. Must be set to a unique value per instance if you have more than one Valkey instance in the same Google project, e.g. 'FIRST_' gives FIRST_VALKEY_HOST."
   type        = string
   default     = ""
 }

@@ -5,17 +5,38 @@ Creates a Valkey instance and creates the following Google Secret Manager secret
 ```bash
 VALKEY_HOST
 VALKEY_PORT
-CA
+VALKEY_CA
 ```
 
 ## Usage
 
 ```terraform
 module "valkey" {
-  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v1"
-  ...
+  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v2"
+
+  init           = module.init
+  engine_version = "VALKEY_9_1"
 }
 ```
+
+### Multiple instances in the same project
+
+The secret names have no prefix by default. If you have more than one Valkey instance in the same Google project, give each additional instance its own `name_override` and `secret_key_prefix`, otherwise the names will collide:
+
+```terraform
+module "valkey_sessions" {
+  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v2"
+
+  init              = module.init
+  engine_version    = "VALKEY_9_1"
+  name_override     = "sessions"
+  secret_key_prefix = "SESSIONS_"
+}
+```
+
+This creates the secrets `SESSIONS_VALKEY_HOST`, `SESSIONS_VALKEY_PORT` and `SESSIONS_VALKEY_CA`.
+
+### Using the secrets in Kubernetes
 
 To expose the secrets as environment variables in kubernetes, use our [common helm chart](https://github.com/entur/helm-charts/tree/main/charts/common) like this:
 
@@ -28,7 +49,7 @@ common:
     valkey-credentials:
     - VALKEY_HOST
     - VALKEY_PORT
-    - CA
+    - VALKEY_CA
 ```
 
 <!-- BEGIN_TF_DOCS -->

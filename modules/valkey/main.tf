@@ -54,7 +54,7 @@ locals {
       connection.port if connection.connection_type == "CONNECTION_TYPE_DISCOVERY"
     ][0]
     # There are two certificates, but we only need one of them to connect, so we just take the first one.
-    CA = google_memorystore_instance.main.managed_server_ca[0].ca_certs[0].certificates[0]
+    VALKEY_CA = google_memorystore_instance.main.managed_server_ca[0].ca_certs[0].certificates[0]
   }
 }
 
