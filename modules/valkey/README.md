@@ -93,7 +93,7 @@ No modules.
 | <a name="input_node_type"></a> [node\_type](#input\_node\_type) | The node type of the valkey instance. Options are STANDARD\_SMALL, SHARED\_CORE\_NANO, HIGHMEM\_MEDIUM, HIGHMEM\_XLARGE | `string` | `"STANDARD_SMALL"` | no |
 | <a name="input_region"></a> [region](#input\_region) | The region of the memorystore instance. | `string` | `"europe-west1"` | no |
 | <a name="input_replica_count"></a> [replica\_count](#input\_replica\_count) | The number [0-5] of replica nodes. Defaults to 0. 0 means no read replicas, just a primary. | `number` | `0` | no |
-| <a name="input_secret_key_prefix"></a> [secret\_key\_prefix](#input\_secret\_key\_prefix) | Key prefix of secret. Ex. {secret\_key\_prefix: FIRST\_} would give keys FIRST\_REDIS\_HOST, FIRST\_REDIS\_PASSWORD. Default is instance name | `string` | `""` | no |
+| <a name="input_secret_key_prefix"></a> [secret\_key\_prefix](#input\_secret\_key\_prefix) | Optional prefix for the secret names. Defaults to an empty string, which gives VALKEY\_HOST, VALKEY\_PORT and VALKEY\_CA. Must be set to a unique value per instance if you have more than one Valkey instance in the same Google project, e.g. 'FIRST\_' gives FIRST\_VALKEY\_HOST. | `string` | `""` | no |
 | <a name="input_shard_count"></a> [shard\_count](#input\_shard\_count) | Number of shards, more shards is scaling the instance horizontally out. | `number` | `1` | no |
 
 ## Outputs
