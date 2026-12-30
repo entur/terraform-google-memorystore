@@ -24,7 +24,7 @@ variable "deletion_protection_enabled" {
 }
 
 variable "name_override" {
-  description = "Set to override the default memorystore name. Follows contentions; setting it to 'foo' in dev will result in the memorystore being named 'mem-foo-dev-001' (<prefix>-<var.name_override>-<env>-<generation>). Is also applied to the name of the Kubernetes config map and secret."
+  description = "Set to override the default memorystore name. Follows contentions; setting it to 'foo' in dev will result in the memorystore being named 'mem-foo-dev-001' (<prefix>-<var.name_override>-<env>-<generation>). Is also used as the default secret_key_prefix."
   type        = string
   default     = null
 }
@@ -120,7 +120,12 @@ variable "engine_configs" {
 }
 
 variable "secret_key_prefix" {
-  description = "Key prefix of secret. Ex. {secret_key_prefix: FIRST_} would give keys FIRST_REDIS_HOST, FIRST_REDIS_PASSWORD. Default is instance name"
+  description = "Optional prefix for the secret names. Defaults to name_override in upper case followed by an underscore, with dashes replaced by underscores (e.g. 'my-app' gives MY_APP_VALKEY_HOST), or no prefix if name_override is not set. Set to an empty string to disable the prefix. Must be unique per Valkey instance in the same Google project."
   type        = string
-  default     = ""
+  default     = null
+
+  validation {
+    condition     = var.secret_key_prefix == null || can(regex("^[A-Za-z0-9_]*$", var.secret_key_prefix))
+    error_message = "The secret key prefix can only contain letters, numbers and underscores."
+  }
 }

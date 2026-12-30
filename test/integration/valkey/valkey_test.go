@@ -15,7 +15,7 @@ const exampleDir = "../../../examples/minimal_valkey_test"
 
 func TestValkey(t *testing.T) {
 	const region = "europe-west1"
-	const engineVersion = "VALKEY_8_0"
+	const engineVersion = "VALKEY_9_1"
 	const expectedShardCount int64 = 2
 	const expectedReplicaCount int64 = 1
 
@@ -40,7 +40,7 @@ func TestValkey(t *testing.T) {
 		assert.Equal(expectedReplicaCount, valkey.Get("replicaCount").Int(), "Memorystore Valkey instance has correct replica count")
 		assert.Equal("ACTIVE", valkey.Get("state").String(), "Memorystore Valkey instance is active")
 
-		for _, secretId := range []string{"VALKEY_HOST", "VALKEY_PORT", "CA"} {
+		for _, secretId := range []string{"VALKEY_HOST", "VALKEY_PORT", "VALKEY_CA"} {
 			secret := gcloud.Run(t, fmt.Sprintf("secrets describe %s --project %s", secretId, projectId))
 			assert.Contains(secret.Get("name").String(), secretId, "Secret %s exists in Secret Manager", secretId)
 		}

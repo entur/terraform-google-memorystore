@@ -3,6 +3,8 @@ locals {
   valkey_shortname            = var.name_override != null ? var.name_override : var.init.app.id
   valkey_name                 = "mem-${local.valkey_shortname}-${var.init.environment}-${local.generation}"
   deletion_protection_enabled = var.deletion_protection_enabled != null ? var.deletion_protection_enabled : (var.init.environment == "prd" ? true : false)
+  name_override_prefix = var.name_override != null ? "${upper(replace(var.name_override, "-", "_"))}_" : ""
+  secret_key_prefix    = var.secret_key_prefix != null ? var.secret_key_prefix : local.name_override_prefix
 }
 
 resource "google_memorystore_instance" "main" {
@@ -54,13 +56,13 @@ locals {
       connection.port if connection.connection_type == "CONNECTION_TYPE_DISCOVERY"
     ][0]
     # There are two certificates, but we only need one of them to connect, so we just take the first one.
-    CA = google_memorystore_instance.main.managed_server_ca[0].ca_certs[0].certificates[0]
+    VALKEY_CA = google_memorystore_instance.main.managed_server_ca[0].ca_certs[0].certificates[0]
   }
 }
 
 resource "google_secret_manager_secret" "main_valkey_secret_credentials" {
   for_each  = local.credentials
-  secret_id = "${var.secret_key_prefix}${each.key}"
+  secret_id = "${local.secret_key_prefix}${each.key}"
   labels    = var.init.labels
   project   = var.init.app.project_id
   replication {
