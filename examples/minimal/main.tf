@@ -8,6 +8,6 @@ module "init" {
 }
 
 module "redis" {
-  source = "github.com/entur/terraform-google-memorystore//modules/redis?ref=v2"
+  source = "github.com/entur/terraform-google-memorystore//modules/redis?ref=v3"
   init   = module.init
 }

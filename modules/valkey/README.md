@@ -12,7 +12,7 @@ VALKEY_CA
 
 ```terraform
 module "valkey" {
-  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v2"
+  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v3"
 
   init           = module.init
   engine_version = "VALKEY_9_1"
@@ -21,20 +21,21 @@ module "valkey" {
 
 ### Multiple instances in the same project
 
-The secret names have no prefix by default. If you have more than one Valkey instance in the same Google project, give each additional instance its own `name_override` and `secret_key_prefix`, otherwise the names will collide:
+If you have more than one Valkey instance in the same Google project, give each additional instance its own `name_override`. It is also used as a prefix for the secret names, so they don't collide:
 
 ```terraform
 module "valkey_sessions" {
-  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v2"
+  source = "github.com/entur/terraform-google-memorystore//modules/valkey?ref=v3"
 
-  init              = module.init
-  engine_version    = "VALKEY_9_1"
-  name_override     = "sessions"
-  secret_key_prefix = "SESSIONS_"
+  init           = module.init
+  engine_version = "VALKEY_9_1"
+  name_override  = "sessions"
 }
 ```
 
 This creates the secrets `SESSIONS_VALKEY_HOST`, `SESSIONS_VALKEY_PORT` and `SESSIONS_VALKEY_CA`.
+
+Set `secret_key_prefix` to choose a different prefix, or to an empty string to disable it. Instances that only differ in `generation` get the same secret names, so they need different values for `secret_key_prefix`.
 
 ### Using the secrets in Kubernetes
 

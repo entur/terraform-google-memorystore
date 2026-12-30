@@ -16,7 +16,7 @@ A Redis module that uses the [init module](https://github.com/entur/terraform-go
 
 ```terraform
 module "redis" {
-  source = "github.com/entur/terraform-google-memorystore//modules/redis?ref=v2"
+  source = "github.com/entur/terraform-google-memorystore//modules/redis?ref=v3"
   ...
 }
 ```
